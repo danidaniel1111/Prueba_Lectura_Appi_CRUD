@@ -1,0 +1,348 @@
+@import url("https://googleapis.com");
+
+/* ==========================================================================
+   1. VARIABLES DE DISEÑO (Semaforización Visual y Neón)
+   ========================================================================== */
+:root {
+  --bg-app: #030712; /* Gris ultra oscuro */
+  --bg-tarjeta: rgba(17, 24, 39, 0.5); /* Cristal esmerilado */
+  --neon-cyan: #38bdf8; /* Azul React */
+  --neon-purple: #c084fc; /* Morado Editar */
+  --neon-magenta: #f43f5e; /* Rojo Eliminar */
+  --text-main: #f9fafb;
+  --text-muted: #9ca3af;
+}
+
+/* ==========================================================================
+   2. ENTORNO GENERAL Y MAQUETA
+   ========================================================================== */
+body {
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  margin: 0;
+  padding: 4rem 2rem;
+  /* Malla digital geométrica de fondo */
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+  background-size: 30px 30px;
+  background-attachment: fixed;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 3rem;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, #ffffff 40%, var(--neon-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Alertas y carga centralizadas */
+.mensaje_carga {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--neon-cyan);
+  margin-top: 4rem;
+  animation: respiracionGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes respiracionGlow {
+  0%,
+  100% {
+    opacity: 0.5;
+    filter: drop-shadow(0 0 2px rgba(56, 189, 248, 0.2));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.5));
+  }
+}
+
+.mensaje_error_servidor {
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--neon-magenta);
+  background: rgba(244, 63, 94, 0.06);
+  border: 1px solid rgba(244, 63, 94, 0.2);
+  padding: 0.85rem 1.5rem;
+  border-radius: 12px;
+  max-width: 600px;
+  margin: 0 auto 2.5rem auto;
+  box-shadow: 0 0 15px rgba(244, 63, 94, 0.08);
+}
+
+/* ==========================================================================
+   3. BARRA DE HERRAMIENTAS PRINCIPAL (FuncionBotones)
+   ========================================================================== */
+.contenedor_botones_acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  max-width: 800px;
+  margin: 0 auto 3rem auto;
+  padding: 0.75rem;
+  background: rgba(17, 24, 39, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.contenedor_botones_acciones button {
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.7rem 1.25rem;
+  border-radius: 10px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  background: transparent;
+}
+
+.boton_crear {
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: var(--neon-cyan);
+}
+.boton_crear:hover {
+  background: rgba(56, 189, 248, 0.08);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+}
+
+.boton_update {
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  color: var(--neon-purple);
+}
+.boton_update:hover {
+  background: rgba(168, 85, 247, 0.08);
+  border-color: #a855f7;
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
+}
+
+.boton_delete {
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  color: var(--neon-magenta);
+}
+.boton_delete:hover {
+  background: rgba(244, 63, 94, 0.08);
+  border-color: var(--neon-magenta);
+  box-shadow: 0 0 15px rgba(244, 63, 94, 0.2);
+}
+
+.boton_volver button {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-muted);
+}
+.boton_volver button:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: #fff;
+  color: #fff;
+}
+
+/* ==========================================================================
+   4. FORMULARIOS DE ACCIONES INTERMEDIAS (Crear y Actualizar)
+   ========================================================================== */
+.contenedor_crear_con_error,
+.contenedor_boton_input_actualizar {
+  max-width: 580px;
+  margin: 0 auto 3.5rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  animation: entradaSuave 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes entradaSuave {
+  from {
+    transform: translateY(-12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Envolturas de los formularios compartidos */
+.contenedor_editar,
+.contenedor_input_actualizar {
+  background: rgba(17, 24, 39, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+}
+
+/* Estilos de los contenedores de etiquetas/campos */
+.contenedor_input_titulo,
+.contenedor_input_id_usuario,
+.contenedor_label_title,
+.contenedor_label_body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.contenedor_editar label,
+.contenedor_input_actualizar label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+/* Estilos nativos para cajas de texto e inputs */
+.contenedor_editar input,
+.contenedor_editar textarea,
+.contenedor_input_actualizar input {
+  background: rgba(3, 7, 18, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.contenedor_editar input:focus,
+.contenedor_editar textarea:focus,
+.contenedor_input_actualizar input:focus {
+  outline: none;
+  border-color: var(--neon-cyan);
+  background: rgba(3, 7, 18, 0.8);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.15);
+}
+
+/* Botones Gatillo del Modo Confirmación (Crear, Borrar, Actualizar) */
+.boton_crear_post,
+.boton_modo_borrar,
+.boton_modo_actualizar {
+  font-family: inherit;
+  border: none;
+  padding: 0.85rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  color: #ffffff;
+}
+
+.boton_crear_post {
+  background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.2);
+}
+.boton_crear_post:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+}
+
+.boton_modo_borrar {
+  background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
+  max-width: 400px;
+  margin: 0 auto 3rem auto;
+  display: block;
+  box-shadow: 0 4px 12px rgba(244, 63, 94, 0.2);
+}
+.boton_modo_borrar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(244, 63, 94, 0.35);
+}
+
+.boton_modo_actualizar {
+  background: linear-gradient(135deg, #c084fc 0%, #7c3aed 100%);
+  box-shadow: 0 4px 12px rgba(168, 85, 247, 0.2);
+}
+.boton_modo_actualizar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(168, 85, 247, 0.35);
+}
+
+/* ==========================================================================
+   5. REJILLA DEL PROGRAMA Y TARJETAS (ListaFetch y FichaPost)
+   ========================================================================== */
+.contenedor_programa {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.contenedor_lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.ficha_empleado {
+  background: var(--bg-tarjeta);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 25px -10px rgba(0, 0, 0, 0.6);
+}
+
+/* Efecto hover interactivo */
+.ficha_empleado:hover {
+  transform: translateY(-5px);
+  border-color: rgba(56, 189, 248, 0.3);
+  box-shadow:
+    0 15px 30px -10px rgba(0, 0, 0, 0.8),
+    0 0 20px -5px rgba(56, 189, 248, 0.12);
+}
+
+/* Estructuración interna de párrafos */
+.ficha_empleado p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.ficha_empleado .post_autor {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--neon-purple);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.2rem;
+}
+
+.ficha_empleado .post_titulo {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 0.2rem;
+}
+
+.ficha_empleado .post_contenido {
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+  flex-grow: 1; /* Nivelador automático de cajas */
+}
